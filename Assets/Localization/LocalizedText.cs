@@ -2,10 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace VFlame.Localization
 {
+    /// <summary>
+    /// A wrapper and serializable class for text to be displayed in UI
+    /// </summary>
     [Serializable]
     public struct LocalizedText : ISerializationCallbackReceiver
     {
@@ -38,14 +42,21 @@ namespace VFlame.Localization
             Format = 2,
         }
 
+        [JsonIgnore]
         private BuildMethod method;
+        [JsonIgnore]
         private TranslatableText[] originalSegments;
+        [JsonProperty("text")]
         [SerializeField] string originalText;
+        [JsonIgnore]
         private string localizedText;
+        [JsonIgnore]
         private string localizedLanguage;
 
+        [JsonIgnore]
         public string Original => originalText;
 
+        [JsonIgnore]
         public string Localized
         {
             get
@@ -66,6 +77,7 @@ namespace VFlame.Localization
             }
         }
 
+        [JsonIgnore]
         public bool IsValid => originalText != null;
 
         public LocalizedText(params string[] texts)
